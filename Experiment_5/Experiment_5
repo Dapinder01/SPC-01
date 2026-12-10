@@ -1,1 +1,25 @@
+#include <stdio.h>
 
+#define PI 3.14
+
+int globalVar = 100;
+
+int main()
+{
+    int age = 18;
+    float marks = 89.5;
+    char grade = 'A';
+
+    printf("Integer: %d\n", age);
+    printf("Float: %.2f\n", marks);
+    printf("Character: %c\n", grade);
+    printf("Constant PI: %.2f\n", PI);
+    printf("Global Variable: %d\n", globalVar);
+
+    {
+        int localVar = 50;
+        printf("Local Variable: %d\n", localVar);
+    }
+
+    return 0;
+}
