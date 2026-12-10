@@ -1,1 +1,95 @@
+#include <stdio.h>
+#include <string.h>
 
+void reverseString(char str[]) {
+    int len = strlen(str);
+    int i;
+    for (i = 0; i < len / 2; i++) {
+        char temp = str[i];
+        str[i] = str[len - i - 1];
+        str[len - i - 1] = temp;
+    }
+}
+
+int main() {
+    char s1[100], s2[100], temp[200];
+    int choice;
+
+    do {
+        printf("\n--- String Operations Menu ---\n");
+        printf("1. String Length (strlen)\n");
+        printf("2. String Concatenate (strcat)\n");
+        printf("3. String Copy (strcpy)\n");
+        printf("4. String Compare (strcmp)\n");
+        printf("5. String Reverse\n");
+        printf("6. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        getchar();
+
+        switch (choice) {
+            case 1:
+                printf("Enter a string: ");
+                fgets(s1, sizeof(s1), stdin);
+                s1[strcspn(s1, "\n")] = '\0';
+                printf("Length: %zu\n", strlen(s1));
+                break;
+
+            case 2:
+                printf("Enter first string: ");
+                fgets(s1, sizeof(s1), stdin);
+                s1[strcspn(s1, "\n")] = '\0';
+                printf("Enter second string: ");
+                fgets(s2, sizeof(s2), stdin);
+                s2[strcspn(s2, "\n")] = '\0';
+                strcpy(temp, s1);
+                strcat(temp, s2);
+                printf("Concatenated string: %s\n", temp);
+                break;
+
+            case 3:
+                printf("Enter source string: ");
+                fgets(s1, sizeof(s1), stdin);
+                s1[strcspn(s1, "\n")] = '\0';
+                strcpy(s2, s1);
+                printf("Copied string: %s\n", s2);
+                break;
+
+            case 4:
+                printf("Enter first string: ");
+                fgets(s1, sizeof(s1), stdin);
+                s1[strcspn(s1, "\n")] = '\0';
+                printf("Enter second string: ");
+                fgets(s2, sizeof(s2), stdin);
+                s2[strcspn(s2, "\n")] = '\0';
+                {
+                    int cmp = strcmp(s1, s2);
+                    if (cmp == 0) {
+                        printf("Strings are equal.\n");
+                    } else if (cmp < 0) {
+                        printf("First string is smaller than second string.\n");
+                    } else {
+                        printf("First string is greater than second string.\n");
+                    }
+                }
+                break;
+
+            case 5:
+                printf("Enter a string: ");
+                fgets(s1, sizeof(s1), stdin);
+                s1[strcspn(s1, "\n")] = '\0';
+                reverseString(s1);
+                printf("Reversed string: %s\n", s1);
+                break;
+
+            case 6:
+                printf("Exiting...\n");
+                break;
+
+            default:
+                printf("Invalid choice. Try again.\n");
+        }
+    } while (choice != 6);
+
+    return 0;
+}
